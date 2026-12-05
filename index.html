@@ -57,7 +57,6 @@
       position: relative;
     }
 
-    /* Screen Flash Overlay */
     #screenFlashOverlay {
       position: fixed;
       inset: 0;
@@ -65,13 +64,12 @@
       opacity: 0;
       pointer-events: none;
       z-index: 9000;
-      transition: opacity 0.04s linear;
+      transition: opacity 0.03s linear;
     }
     #screenFlashOverlay.active {
       opacity: 0.96;
     }
 
-    /* Hidden active video element for WebAPK / Android torch */
     #torchVideo {
       position: fixed;
       bottom: 2px;
@@ -91,9 +89,8 @@
       justify-content: space-between;
       gap: 8px;
       padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
-      background: rgba(15, 16, 19, 0.92);
+      background: rgba(15, 16, 19, 0.94);
       border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 50;
@@ -254,7 +251,6 @@
       justify-content: center;
       gap: 7px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .tab-btn.active {
       background: linear-gradient(180deg, #252830 0%, #1a1c21 100%);
@@ -280,7 +276,6 @@
       gap: 11px;
     }
 
-    /* Cards & Controls */
     .panel-card {
       background: linear-gradient(180deg, #1b1d22 0%, #141519 100%);
       border: 1px solid var(--border-subtle);
@@ -343,7 +338,6 @@
       transform: scale(0.96);
     }
 
-    /* Main Torch & Strobe Buttons (Clear two-line layout) */
     .main-light-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -362,7 +356,6 @@
       background: linear-gradient(180deg, #252830 0%, #191b20 100%);
       color: #ffffff;
       cursor: pointer;
-      transition: all 0.14s ease;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
     .power-btn:active {
@@ -406,7 +399,6 @@
       color: #0b0b0c;
     }
 
-    /* Frequency & Tap Tempo */
     .freq-header {
       display: flex;
       align-items: center;
@@ -467,7 +459,6 @@
       cursor: pointer;
     }
 
-    /* Audio Reactive & Unified Level/Threshold Bar */
     .mic-toggle-btn {
       padding: 7px 12px;
       border-radius: 9px;
@@ -514,7 +505,6 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #10b981 0%, #f59e0b 75%, #ef4444 100%);
-      transition: width 0.04s linear;
       pointer-events: none;
     }
     .threshold-handle {
@@ -645,7 +635,7 @@
       touch-action: none;
     }
 
-    /* Zippo Fullscreen Mode (Instant 0ms transition, only close icon visible) */
+    /* Zippo Fullscreen Mode */
     body.zippo-fullscreen-mode .app-header,
     body.zippo-fullscreen-mode .nav-tabs,
     body.zippo-fullscreen-mode .zippo-toolbar {
@@ -689,7 +679,6 @@
       justify-content: center;
       z-index: 6000;
       cursor: pointer;
-      backdrop-filter: blur(6px);
     }
     body.zippo-fullscreen-mode #exitFullscreenFloatBtn {
       display: flex;
@@ -700,7 +689,6 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -763,7 +751,6 @@
       margin-bottom: 4px;
     }
 
-    /* Toast */
     #toastBanner {
       position: fixed;
       bottom: calc(18px + env(safe-area-inset-bottom));
@@ -805,7 +792,6 @@
   </button>
 
   <div id="portrait-lock-wrapper">
-    <!-- Top Bar with Icon, Title, Help & Backup/Install Menu -->
     <header class="app-header">
       <button type="button" class="brand-btn" id="brandHelpBtn" title="Información e instrucciones">
         <div class="brand-icon">
@@ -866,7 +852,6 @@
       </div>
     </header>
 
-    <!-- Main Navigation Tabs -->
     <nav class="nav-tabs">
       <button type="button" class="tab-btn active" id="tabTorchBtn" data-target="view-torch">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -884,10 +869,9 @@
 
     <!-- VIEW 1: STROBE & TORCH -->
     <section id="view-torch" class="view-section active">
-      <!-- Hardware Status & Output Mode -->
       <div class="status-bar">
         <div style="display:flex;align-items:center;min-width:0;">
-          <span id="torchStatusDot" class="status-dot"></span>
+          <span id="torchStatusDot" class="status-dot ready"></span>
           <span id="torchStatusText" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">LED listo</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -900,7 +884,6 @@
         </div>
       </div>
 
-      <!-- Dual Exclusive Main Power Buttons -->
       <div class="main-light-grid">
         <button type="button" id="strobeToggleBtn" class="power-btn">
           <div class="power-btn-top">
@@ -929,7 +912,6 @@
         </button>
       </div>
 
-      <!-- Frequency & Tap Tempo Card -->
       <div class="panel-card">
         <div class="freq-header">
           <div class="freq-readout">
@@ -941,7 +923,6 @@
         <input type="range" id="freqSlider" min="0.1" max="25" step="0.05" value="8" aria-label="Frecuencia en Hz" />
       </div>
 
-      <!-- Audio Reactive Microphone Card -->
       <div class="panel-card" style="flex:1;display:flex;flex-direction:column;">
         <div class="row-between">
           <span style="font-size:0.84rem;font-weight:700;color:#ffffff;">Micrófono Rítmico</span>
@@ -955,7 +936,6 @@
           </button>
         </div>
 
-        <!-- Unified Sound Level & Sensitivity Threshold Bar -->
         <div class="unified-meter-wrap">
           <div class="unified-meter-labels">
             <span>Nivel: <strong id="audioLevelText" style="color:#f3f4f6;">0%</strong></span>
@@ -967,10 +947,8 @@
           </div>
         </div>
 
-        <!-- Tall Audio Spectrum Visualizer -->
         <canvas id="audioSpectrumCanvas" width="360" height="132"></canvas>
 
-        <!-- Rhythm Pattern Selector -->
         <select id="rhythmPatternSelect" class="pattern-select" aria-label="Patrón rítmico">
           <option value="1x">Patrón 1x · Un destello por cada golpe</option>
           <option value="2x">Patrón 2x · Doble pulso rápido por golpe</option>
@@ -1006,7 +984,6 @@
     </section>
   </div>
 
-  <!-- Help & Instructions Modal -->
   <div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1043,7 +1020,7 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'strobezippo_studio_state_v2';
+      const STORAGE_KEY = 'strobezippo_studio_state_v3';
       let deferredInstallPrompt = null;
 
       function showToast(msg) {
@@ -1055,19 +1032,15 @@
         el._timer = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
-      // 1. PWA Service Worker & Persistent Storage Registration
+      // Non-blocking Service Worker & Persistent Storage
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', async () => {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
           try {
-            await navigator.serviceWorker.register('./sw.js', { scope: './' });
-          } catch (e) {
-            // Silently ignore when opened directly via file://
-          }
-          if (navigator.storage && navigator.storage.persist) {
-            try {
-              await navigator.storage.persist();
-            } catch (e) {}
-          }
+            if (navigator.storage && navigator.storage.persist) {
+              navigator.storage.persist().catch(() => {});
+            }
+          } catch (e) {}
         });
       }
 
@@ -1085,7 +1058,6 @@
         showToast('App instalada correctamente');
       });
 
-      // Orientation Lock Helper
       function tryLockPortrait() {
         try {
           if (screen.orientation && screen.orientation.lock) {
@@ -1095,7 +1067,6 @@
       }
       tryLockPortrait();
 
-      // Saved Preferences & Sticker Persistence
       const defaultState = {
         freqHz: 8.0,
         threshold: 42,
@@ -1106,7 +1077,7 @@
 
       function loadSavedState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('strobezippo_studio_state_v2');
           if (!raw) return { ...defaultState };
           return { ...defaultState, ...JSON.parse(raw) };
         } catch (e) {
@@ -1124,7 +1095,7 @@
         }
       }
 
-      // 2. Hardware LED & Screen Flash Controller (WebAPK / Standalone Safe)
+      // 2. Non-blocking Hardware LED & Screen Flash Controller
       class SmartHardwareTorchController {
         constructor() {
           this.video = document.getElementById('torchVideo');
@@ -1176,16 +1147,14 @@
                 return false;
               }
 
-              // Initial request to unlock device labels
               let tempStream = await navigator.mediaDevices.getUserMedia({
                 video: { facingMode: { ideal: 'environment' } },
                 audio: false
               });
 
-              const devices = await navigator.mediaDevices.enumerateDevices();
+              const devices = await navigator.mediaDevices.enumerateDevices().catch(() => []);
               const videoInputs = devices.filter((d) => d.kind === 'videoinput');
 
-              // Prefer main back camera, avoiding wide/macro/tele auxiliary sensors
               let chosenId = null;
               for (const dev of videoInputs) {
                 const label = (dev.label || '').toLowerCase();
@@ -1214,7 +1183,7 @@
               this.video.srcObject = this.stream;
               await this.video.play().catch(() => {});
 
-              await new Promise((r) => setTimeout(r, 150));
+              await new Promise((r) => setTimeout(r, 120));
 
               if (typeof ImageCapture !== 'undefined') {
                 try {
@@ -1224,13 +1193,14 @@
                 }
               }
 
-              // Explicit wake-up cycle for WebAPK/Chrome torch
               try {
                 await this.track.applyConstraints({ advanced: [{ torch: false }] });
                 await this.track.applyConstraints({ advanced: [{ torch: true }] });
                 const settings = this.track.getSettings ? this.track.getSettings() : {};
                 this.hasHardwareTorch = settings.torch !== false;
-                await this.track.applyConstraints({ advanced: [{ torch: false }] });
+                if (!this.desiredLit) {
+                  await this.track.applyConstraints({ advanced: [{ torch: false }] });
+                }
               } catch (err) {
                 this.hasHardwareTorch = false;
               }
@@ -1266,24 +1236,8 @@
         async setLight(on) {
           this.desiredLit = !!on;
           const useLed = this.outputMode === 'auto' || this.outputMode === 'led';
-          const useScreen = this.outputMode === 'screen' || (this.outputMode === 'auto' && !this.hasHardwareTorch);
 
-          if (on && useLed && (!this.track || this.track.readyState !== 'live')) {
-            await this.initCameraTorch();
-          }
-
-          if (useLed && this.track && this.track.readyState === 'live') {
-            try {
-              await this.track.applyConstraints({ advanced: [{ torch: !!on }] });
-            } catch (e) {
-              if (this.imageCapture && this.imageCapture.setOptions) {
-                try {
-                  await this.imageCapture.setOptions({ torch: !!on });
-                } catch (err2) {}
-              }
-            }
-          }
-
+          // Immediate screen flash feedback if needed
           if (this.screenOverlay) {
             if (on && (this.outputMode === 'screen' || (this.outputMode === 'auto' && !this.hasHardwareTorch))) {
               this.screenOverlay.classList.add('active');
@@ -1292,12 +1246,35 @@
             }
           }
 
-          this.isLit = !!on;
+          if (on && useLed && (!this.track || this.track.readyState !== 'live')) {
+            await this.initCameraTorch();
+          }
+
+          if (useLed && this.track && this.track.readyState === 'live') {
+            try {
+              await this.track.applyConstraints({ advanced: [{ torch: !!this.desiredLit }] });
+            } catch (e) {
+              if (this.imageCapture && this.imageCapture.setOptions) {
+                try {
+                  await this.imageCapture.setOptions({ torch: !!this.desiredLit });
+                } catch (err2) {}
+              }
+            }
+          }
+
+          if (this.screenOverlay) {
+            if (this.desiredLit && (this.outputMode === 'screen' || (this.outputMode === 'auto' && !this.hasHardwareTorch))) {
+              this.screenOverlay.classList.add('active');
+            } else {
+              this.screenOverlay.classList.remove('active');
+            }
+          }
+
+          this.isLit = !!this.desiredLit;
         }
 
-        async testPulse() {
-          await this.initCameraTorch();
-          await this.setLight(true);
+        testPulse() {
+          this.setLight(true);
           setTimeout(() => {
             if (!strobeController.strobeActive && !strobeController.steadyActive && !zippoSim.manualLedOn) {
               this.setLight(false);
@@ -1371,7 +1348,6 @@
           });
 
           this.tapBtn.addEventListener('click', () => this.handleTapTempo());
-
           this.micBtn.addEventListener('click', () => this.toggleMic());
 
           this.patternSelect.addEventListener('change', (e) => {
@@ -1380,10 +1356,10 @@
             saveAppState();
           });
 
-          // Unified Meter Drag & Tap Interaction
           let draggingThreshold = false;
           const updateFromPointer = (clientX) => {
             const rect = this.meterBar.getBoundingClientRect();
+            if (!rect.width) return;
             const ratio = Math.max(0.05, Math.min(0.95, (clientX - rect.left) / rect.width));
             this.threshold = Math.round(ratio * 100);
             appState.threshold = this.threshold;
@@ -1393,7 +1369,7 @@
 
           this.meterBar.addEventListener('pointerdown', (e) => {
             draggingThreshold = true;
-            this.meterBar.setPointerCapture(e.pointerId);
+            try { this.meterBar.setPointerCapture(e.pointerId); } catch (err) {}
             updateFromPointer(e.clientX);
           });
           this.meterBar.addEventListener('pointermove', (e) => {
@@ -1443,30 +1419,30 @@
           }
         }
 
-        async toggleStrobe() {
+        toggleStrobe() {
           if (this.strobeActive) {
             this.strobeActive = false;
             this.syncPowerButtons();
-            if (!zippoSim.manualLedOn) await torchController.setLight(false);
+            if (!zippoSim.manualLedOn) torchController.setLight(false);
           } else {
             this.steadyActive = false;
             this.strobeActive = true;
             this.phase = 0;
             this.syncPowerButtons();
-            await torchController.initCameraTorch();
+            torchController.initCameraTorch();
           }
         }
 
-        async toggleSteady() {
+        toggleSteady() {
           if (this.steadyActive) {
             this.steadyActive = false;
             this.syncPowerButtons();
-            if (!zippoSim.manualLedOn) await torchController.setLight(false);
+            if (!zippoSim.manualLedOn) torchController.setLight(false);
           } else {
             this.strobeActive = false;
             this.steadyActive = true;
             this.syncPowerButtons();
-            await torchController.setLight(true);
+            torchController.setLight(true);
           }
         }
 
@@ -1491,6 +1467,9 @@
             this.micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             this.audioCtx = new AudioCtx();
+            if (this.audioCtx.state === 'suspended') {
+              await this.audioCtx.resume().catch(() => {});
+            }
             const source = this.audioCtx.createMediaStreamSource(this.micStream);
             this.analyser = this.audioCtx.createAnalyser();
             this.analyser.fftSize = 256;
@@ -1503,7 +1482,7 @@
             this.micBtnLabel.textContent = 'Desactivar Mic.';
 
             if (!this.strobeActive) {
-              await this.toggleStrobe();
+              this.toggleStrobe();
             }
           } catch (err) {
             showToast('Permiso de micrófono denegado');
@@ -1547,7 +1526,6 @@
             let levelPct = 0;
             if (this.micActive && this.analyser && this.freqData) {
               this.analyser.getByteFrequencyData(this.freqData);
-              // Weighted bass + mid energy
               let sum = 0;
               const bins = Math.min(48, this.freqData.length);
               for (let i = 0; i < bins; i++) {
@@ -1561,7 +1539,6 @@
 
             this.drawSpectrum(levelPct);
 
-            // Strobe state computation
             if (this.strobeActive) {
               let targetOn = false;
 
@@ -1625,7 +1602,6 @@
           const H = canvas.height;
           ctx.clearRect(0, 0, W, H);
 
-          // Subtle grid lines
           ctx.strokeStyle = 'rgba(255,255,255,0.05)';
           ctx.lineWidth = 1;
           for (let y = H * 0.25; y < H; y += H * 0.25) {
@@ -1635,7 +1611,6 @@
             ctx.stroke();
           }
 
-          // Threshold line across visualizer
           const threshY = H - (this.threshold / 100) * H;
           ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
           ctx.setLineDash([4 * dpr, 4 * dpr]);
@@ -1683,7 +1658,7 @@
         }
       }
 
-      // 4. Zippo Lighter Simulator (Matte Black Satin + Custom Sticker + Instant Fullscreen)
+      // 4. Zippo Lighter Simulator
       class ZippoSimulator {
         constructor() {
           this.card = document.getElementById('zippoCard');
@@ -1703,8 +1678,7 @@
           this.isFullscreen = false;
           this.rafId = null;
 
-          // Lighter Physical State
-          this.lidAngle = 0; // 0 = closed, 118 = open
+          this.lidAngle = 0;
           this.targetLidAngle = 0;
           this.lidVelocity = 0;
           this.wheelAngle = 0;
@@ -1712,7 +1686,6 @@
           this.flameIntensity = 0;
           this.sparkParticles = [];
 
-          // Accelerometer & Gravity Tilt
           this.sensorsEnabled = false;
           this.sensorDataReceived = false;
           this.accelX = 0;
@@ -1720,22 +1693,18 @@
           this.smoothTiltX = 0;
           this.lastShakeTime = 0;
 
-          // Independent LED toggle
           this.manualLedOn = false;
 
-          // Custom Sticker Image
           this.stickerImg = null;
           if (appState.stickerDataUrl) {
             this.loadStickerFromDataUrl(appState.stickerDataUrl, false);
           }
 
-          // Pointer Gesture State
           this.pointerDown = false;
           this.startX = 0;
           this.startY = 0;
           this.dragMode = null;
 
-          // Web Audio Metallic Synth
           this.audioCtx = null;
 
           this.bindEvents();
@@ -1803,7 +1772,7 @@
             this.toggleSensors();
           });
 
-          this.ledBtn.addEventListener('click', async (e) => {
+          this.ledBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             this.manualLedOn = !this.manualLedOn;
             this.ledBtn.textContent = this.manualLedOn ? 'Apagar LED' : 'Encender LED';
@@ -1812,9 +1781,9 @@
               strobeController.strobeActive = false;
               strobeController.steadyActive = false;
               strobeController.syncPowerButtons();
-              await torchController.setLight(true);
+              torchController.setLight(true);
             } else {
-              await torchController.setLight(false);
+              torchController.setLight(false);
             }
           });
 
@@ -1866,7 +1835,6 @@
             }
           });
 
-          // Canvas Gestures
           this.canvas.addEventListener('pointerdown', (e) => {
             this.pointerDown = true;
             this.startX = e.clientX;
@@ -2059,12 +2027,6 @@
               }
             });
           }
-
-          setTimeout(() => {
-            if (this.sensorsEnabled && !this.sensorDataReceived && this.accelX === 0) {
-              showToast('Sensores activos (inclina el móvil)');
-            }
-          }, 700);
         }
 
         enterFullscreen() {
@@ -2145,7 +2107,6 @@
               return;
             }
 
-            // Lid spring physics
             const diff = this.targetLidAngle - this.lidAngle;
             this.lidVelocity = this.lidVelocity * 0.72 + diff * 0.22;
             this.lidAngle += this.lidVelocity;
@@ -2154,18 +2115,15 @@
               this.lidVelocity = 0;
             }
 
-            // Smooth gravity tilt for flame
             const targetTilt = this.sensorsEnabled ? Math.max(-0.55, Math.min(0.55, -this.accelX * 0.055)) : 0;
             this.smoothTiltX += (targetTilt - this.smoothTiltX) * 0.14;
 
-            // Flame intensity
             if (this.isLit) {
               this.flameIntensity += (1 - this.flameIntensity) * 0.22;
             } else {
               this.flameIntensity += (0 - this.flameIntensity) * 0.28;
             }
 
-            // Spark particles
             for (let i = this.sparkParticles.length - 1; i >= 0; i--) {
               const p = this.sparkParticles[i];
               p.x += p.vx;
@@ -2187,9 +2145,6 @@
           const H = this.viewH || 460;
           ctx.clearRect(0, 0, W, H);
 
-          // Model coordinate space:
-          // Body width = 176 (-88 to +88), Body height = 196 (y = 0 to 196)
-          // Chimney + Flame extends up to y = -232
           const totalModelHeight = 432;
           const totalModelWidth = 230;
           const marginV = this.isFullscreen ? 18 : 14;
@@ -2199,7 +2154,6 @@
           const scaleW = (W - marginH * 2) / totalModelWidth;
           const scale = Math.min(scaleH, scaleW);
 
-          // Keep body centered horizontally at W * 0.5 and anchored cleanly near bottom
           const centerX = W * 0.5;
           const baseY = H - marginV - 196 * scale;
 
@@ -2207,7 +2161,6 @@
           ctx.translate(centerX, baseY);
           ctx.scale(scale, scale);
 
-          // Warm ambient glow behind chimney when lit
           if (this.flameIntensity > 0.02) {
             const glowGrad = ctx.createRadialGradient(0, -105, 8, 0, -105, 195);
             glowGrad.addColorStop(0, `rgba(255, 205, 110, ${0.34 * this.flameIntensity})`);
@@ -2219,11 +2172,9 @@
             ctx.fill();
           }
 
-          // 1. Back inner wall of chrome chimney
           ctx.fillStyle = '#3c4047';
           ctx.fillRect(-38, -66, 76, 68);
 
-          // 2. Wick & Natural Flame rising from inside chimney
           ctx.strokeStyle = '#d6d3d1';
           ctx.lineWidth = 4;
           ctx.beginPath();
@@ -2235,19 +2186,11 @@
             this.drawNaturalFlame(ctx, 0, -56, this.flameIntensity, this.smoothTiltX);
           }
 
-          // 3. Front Perforated Chrome Chimney & Flint Wheel
           this.drawChromeInsert(ctx);
-
-          // 4. Hinged Matte Black Satin Lid (pivoting around left hinge at x = -88, y = 0)
           this.drawMatteLid(ctx, this.lidAngle);
-
-          // 5. Lower Matte Black Satin Body + Custom Proportional Sticker
           this.drawMatteBody(ctx);
-
-          // 6. Hinge Knuckles on Left Side
           this.drawHinge(ctx);
 
-          // 7. Sparks
           for (const p of this.sparkParticles) {
             ctx.fillStyle = `rgba(253, 224, 71, ${Math.max(0, p.life)})`;
             ctx.beginPath();
@@ -2269,7 +2212,6 @@
 
           ctx.save();
 
-          // Outer warm amber aura
           const outerGrad = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
           outerGrad.addColorStop(0, 'rgba(37, 99, 235, 0.55)');
           outerGrad.addColorStop(0.22, 'rgba(245, 158, 11, 0.78)');
@@ -2297,7 +2239,6 @@
           );
           ctx.fill();
 
-          // Main incandescent white-gold core
           const coreGrad = ctx.createLinearGradient(baseX, baseY, tipX, tipY);
           coreGrad.addColorStop(0, 'rgba(29, 78, 216, 0.92)');
           coreGrad.addColorStop(0.16, 'rgba(147, 197, 253, 0.92)');
@@ -2331,8 +2272,6 @@
 
         drawChromeInsert(ctx) {
           ctx.save();
-
-          // Cam lever & wheel bracket on right side
           ctx.fillStyle = '#9ca3af';
           ctx.beginPath();
           ctx.moveTo(36, -62);
@@ -2342,7 +2281,6 @@
           ctx.closePath();
           ctx.fill();
 
-          // Flint wheel
           const wheelX = 64;
           const wheelY = -36;
           const wheelR = 21;
@@ -2354,7 +2292,6 @@
           ctx.arc(0, 0, wheelR, 0, Math.PI * 2);
           ctx.fill();
 
-          // Serrated teeth
           ctx.strokeStyle = '#9ca3af';
           ctx.lineWidth = 2;
           const teeth = 24;
@@ -2366,20 +2303,17 @@
             ctx.stroke();
           }
 
-          // Center rivet
           ctx.fillStyle = '#d1d5db';
           ctx.beginPath();
           ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
 
-          // Flint tube & spring collar below wheel
           ctx.fillStyle = '#9ca3af';
           ctx.fillRect(53, -15, 16, 15);
           ctx.fillStyle = '#d1d5db';
           ctx.fillRect(50, -10, 22, 6);
 
-          // Front brushed chrome chimney shield
           const chromeGrad = ctx.createLinearGradient(-40, 0, 40, 0);
           chromeGrad.addColorStop(0, '#525866');
           chromeGrad.addColorStop(0.22, '#cbd5e1');
@@ -2392,7 +2326,6 @@
           ctx.roundRect ? ctx.roundRect(-40, -68, 80, 70, [4, 4, 0, 0]) : ctx.rect(-40, -68, 80, 70);
           ctx.fill();
 
-          // Top rim highlight
           ctx.strokeStyle = '#f8fafc';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -2400,7 +2333,6 @@
           ctx.lineTo(39, -67.5);
           ctx.stroke();
 
-          // Classic 3-2-3 windproof chimney holes
           const holes = [
             [-23, -53], [0, -53], [23, -53],
             [-12, -35], [12, -35],
@@ -2426,7 +2358,6 @@
           const x = -w / 2;
           const y = 0;
 
-          // Satin matte black cylindrical shading
           const bodyGrad = ctx.createLinearGradient(x, 0, x + w, 0);
           bodyGrad.addColorStop(0, '#0d0e10');
           bodyGrad.addColorStop(0.11, '#2b2e35');
@@ -2440,7 +2371,6 @@
           ctx.roundRect ? ctx.roundRect(x, y, w, h, [3, 3, 18, 18]) : ctx.rect(x, y, w, h);
           ctx.fill();
 
-          // Top metallic lip highlight
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -2448,7 +2378,6 @@
           ctx.lineTo(x + w - 3, y + 1);
           ctx.stroke();
 
-          // Custom Proportional Sticker (contain fit inside front face, zero distortion)
           if (this.stickerImg && this.stickerImg.complete && this.stickerImg.naturalWidth > 0) {
             const padX = 16;
             const padY = 16;
@@ -2473,7 +2402,6 @@
             const drawY = boxY + (boxH - drawH) / 2;
 
             ctx.save();
-            // Subtle vinyl sticker drop shadow
             ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
             ctx.shadowBlur = 8;
             ctx.shadowOffsetY = 3;
@@ -2484,7 +2412,6 @@
 
             ctx.drawImage(this.stickerImg, drawX, drawY, drawW, drawH);
 
-            // Cylindrical matte shading overlay so sticker blends with metal curvature
             const overlayGrad = ctx.createLinearGradient(x, 0, x + w, 0);
             overlayGrad.addColorStop(0, 'rgba(0, 0, 0, 0.32)');
             overlayGrad.addColorStop(0.16, 'rgba(255, 255, 255, 0.08)');
@@ -2494,7 +2421,6 @@
             ctx.fillStyle = overlayGrad;
             ctx.fillRect(drawX, drawY, drawW, drawH);
 
-            // Warm flame reflection on upper sticker edge when lit
             if (this.flameIntensity > 0.05) {
               const flameRef = ctx.createLinearGradient(0, drawY, 0, drawY + drawH * 0.45);
               flameRef.addColorStop(0, `rgba(251, 191, 36, ${0.22 * this.flameIntensity})`);
@@ -2505,7 +2431,6 @@
 
             ctx.restore();
 
-            // Fine vinyl border
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -2513,7 +2438,6 @@
             ctx.stroke();
           }
 
-          // Outer edge bevel
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
           ctx.lineWidth = 1.4;
           ctx.beginPath();
@@ -2525,7 +2449,6 @@
 
         drawMatteLid(ctx, angleDeg) {
           ctx.save();
-          // Hinge pivot at (-88, 0)
           ctx.translate(-88, 0);
           ctx.rotate((-angleDeg * Math.PI) / 180);
 
@@ -2595,7 +2518,6 @@
       tabTorchBtn.addEventListener('click', () => switchTab('view-torch'));
       tabZippoBtn.addEventListener('click', () => switchTab('view-zippo'));
 
-      // Hardware Test & Output Mode
       document.getElementById('outputModeSelect').value = appState.outputMode || 'auto';
       document.getElementById('outputModeSelect').addEventListener('change', (e) => {
         torchController.setOutputMode(e.target.value);
@@ -2604,7 +2526,6 @@
         torchController.testPulse();
       });
 
-      // Install Button
       document.getElementById('installPwaBtn').addEventListener('click', async () => {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
@@ -2613,7 +2534,6 @@
         document.getElementById('installPwaBtn').classList.add('hidden');
       });
 
-      // Help Modal
       const helpModal = document.getElementById('helpModal');
       const openHelp = () => helpModal.classList.add('open');
       const closeHelp = () => helpModal.classList.remove('open');
@@ -2625,7 +2545,6 @@
         if (e.target === helpModal) closeHelp();
       });
 
-      // Dropdown Backup & Options Menu
       const optionsMenuBtn = document.getElementById('optionsMenuBtn');
       const optionsDropdown = document.getElementById('optionsDropdown');
 
